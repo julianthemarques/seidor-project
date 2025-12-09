@@ -1,3 +1,75 @@
+# IRRF Manager
+
+Sistema de gestão de funcionários e cálculo de Imposto de Renda Retido na Fonte (IRRF).
+
+## 🚀 Início Rápido
+
+O sistema funciona **automaticamente com localStorage** sem necessidade de configuração.
+
+```bash
+npm install
+npm run dev
+```
+
+## ⚙️ Configuração (Opcional)
+
+**⚠️ IMPORTANTE: O arquivo `.env` é opcional e só deve ser criado se você quiser conectar a uma API externa ou banco de dados.**
+
+### Usando localStorage (Padrão)
+
+Por padrão, o sistema funciona com localStorage. **Não é necessário criar nenhum arquivo de configuração.**
+
+### Conectando a uma API
+
+Se você quiser conectar a uma API externa:
+
+1. Copie o arquivo `.env.example` para `.env`:
+   ```bash
+   cp .env.example .env
+   ```
+
+2. Configure a URL da API:
+   ```env
+   VITE_API_URL=https://api.exemplo.com
+   ```
+
+3. Reinicie o servidor de desenvolvimento
+
+Para mais detalhes sobre os serviços, consulte `src/services/README.md`.
+
+## 🎣 Hook useFuncionarios
+
+Criado um hook customizado `useFuncionarios` para facilitar o acesso aos dados de funcionários em qualquer componente da aplicação. 
+
+Ao invés de usar `useContext` diretamente em cada componente, você simplesmente chama o hook e tem acesso a todas as funcionalidades:
+
+```typescript
+import { useFuncionarios } from '@/hooks/useFuncionarios'
+
+function MeuComponente() {
+  const { funcionarios, addFuncionario, removeFuncionario, isLoading } = useFuncionarios()
+  
+  // Agora você pode usar os dados e funções diretamente
+}
+```
+
+O hook também garante que você está usando o contexto dentro do provider correto, mostrando um erro claro caso contrário.
+
+## 📦 Contexto de Funcionários
+
+O contexto tem a função de gerenciar o estado global dos funcionários em toda a aplicação. Ele centraliza todas as operações relacionadas a funcionários (adicionar, remover, atualizar, listar) e mantém os dados sincronizados.
+
+**Funcionalidades disponíveis:**
+- `funcionarios` - Lista de todos os funcionários cadastrados
+- `isLoading` - Indica se os dados estão sendo carregados
+- `addFuncionario` - Adiciona um novo funcionário
+- `removeFuncionario` - Remove um funcionário pelo ID
+- `updateFuncionario` - Atualiza os dados de um funcionário
+
+O contexto é fornecido através do `FuncionariosProvider` que envolve toda a aplicação no arquivo `App.tsx`, garantindo que todos os componentes tenham acesso aos dados de funcionários.
+
+---
+
 # React + TypeScript + Vite
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
