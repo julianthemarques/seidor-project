@@ -20,7 +20,6 @@ function FuncionariosList() {
       return funcionarios
     }
 
-    // Normaliza o termo de busca (remove acentos e converte para minúsculo)
     const normalizeText = (text: string) => {
       return text
         .toLowerCase()
@@ -33,14 +32,11 @@ function FuncionariosList() {
     const searchNumbers = normalizedTerm.replace(/\D/g, '')
 
     return funcionarios.filter((funcionario) => {
-      // Normaliza o nome do funcionário
       const normalizedNome = normalizeText(funcionario.nome)
       
-      // Busca por CPF (apenas números)
       const cpf = funcionario.cpf.replace(/\D/g, '')
       const matchesCPF = searchNumbers.length > 0 && cpf.includes(searchNumbers)
       
-      // Busca por nome completo ou por palavras individuais
       const matchesNome = normalizedTerm.length > 0 && (
         normalizedNome.includes(normalizedTerm) ||
         normalizedNome.split(/\s+/).some((palavra) => palavra.includes(normalizedTerm))
